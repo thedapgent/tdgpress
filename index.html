@@ -89,56 +89,45 @@
     font-weight: 400;
   }
 
-  /* Stacked artifact visual */
   .stack {
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    gap: 22px;
+    align-items: center;
     margin: 8px auto 48px;
     perspective: 1200px;
   }
 
-  .card {
-    background: var(--navy);
-    color: var(--ivory);
-    width: 148px;
+  .cover {
+    height: 340px;
+    width: auto;
+    object-fit: cover;
     border-radius: 2px;
-    box-shadow: 0 18px 40px rgba(15,33,56,0.28);
-    padding: 22px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    box-shadow: 0 22px 48px rgba(15,33,56,0.32);
+    border: 1px solid rgba(185,155,92,0.4);
+    background: var(--navy);
+  }
+
+  .cover-main {
+    height: 400px;
+    z-index: 3;
     position: relative;
-    border: 1px solid rgba(185,155,92,0.35);
   }
 
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 10px; left: 10px; right: 10px; bottom: 10px;
-    border: 1px solid rgba(185,155,92,0.28);
-    pointer-events: none;
+  .cover-side {
+    height: 320px;
+    margin-top: 40px;
+    opacity: 0.96;
   }
 
-  .card .num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 13px;
-    color: var(--gold-light);
-    letter-spacing: 0.15em;
+  .cover-side.left {
+    transform: rotate(-6deg) translateX(28px);
+    z-index: 2;
   }
 
-  .card .title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.25;
-    margin-top: 14px;
+  .cover-side.right {
+    transform: rotate(6deg) translateX(-28px);
+    z-index: 1;
   }
-
-  .card.tall { height: 232px; transform: translateY(0); }
-  .card.mid  { height: 200px; transform: translateY(16px); }
-  .card.short{ height: 176px; transform: translateY(28px); }
 
   .cta-row {
     display: flex;
@@ -403,6 +392,23 @@
 
   footer a:hover { color: var(--gold-light); }
 
+  footer .consult {
+    display: block;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(212,188,139,0.2);
+    font-size: 12.5px;
+    color: rgba(246,241,231,0.55);
+  }
+
+  footer .consult a {
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(212,188,139,0.4);
+    padding-bottom: 1px;
+  }
+
+  footer .consult a:hover { color: var(--ivory); }
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 860px) {
     .principle .inner { grid-template-columns: 1fr; }
@@ -411,9 +417,12 @@
 
   @media (max-width: 720px) {
     .grid3 { grid-template-columns: 1fr; gap: 36px; }
-    .stack { gap: 14px; }
-    .card { width: 112px; padding: 16px 12px; }
-    .card .title { font-size: 15px; }
+    .stack { margin-bottom: 36px; }
+    .cover { height: 200px; }
+    .cover-main { height: 236px; }
+    .cover-side { height: 188px; margin-top: 24px; }
+    .cover-side.left { transform: rotate(-6deg) translateX(14px); }
+    .cover-side.right { transform: rotate(6deg) translateX(-14px); }
     .hero { padding: 72px 0 64px; }
     .includes, .final-cta, .quote-section { padding: 72px 0; }
   }
@@ -433,24 +442,9 @@
       <p class="sub">The Essential Edge, paired with the tools to plan your wardrobe and buy with confidence &mdash; one bundle, one price.</p>
 
       <div class="stack" aria-hidden="true">
-        <div class="card short">
-          <div>
-            <div class="num">III</div>
-            <div class="title">Suit Buying Checklist</div>
-          </div>
-        </div>
-        <div class="card mid">
-          <div>
-            <div class="num">II</div>
-            <div class="title">Wardrobe Planning Workbook</div>
-          </div>
-        </div>
-        <div class="card tall">
-          <div>
-            <div class="num">I</div>
-            <div class="title">The Essential Edge</div>
-          </div>
-        </div>
+        <img class="cover cover-side left" src="images/checklist-cover.jpg" alt="TDG Suit Buying Checklist cover" />
+        <img class="cover cover-main" src="images/essential-edge-cover.jpg" alt="The Essential Edge book cover" />
+        <img class="cover cover-side right" src="images/workbook-cover.jpg" alt="TDG Wardrobe Planning Workbook cover" />
       </div>
 
       <div class="cta-row">
@@ -534,6 +528,9 @@
       <span class="fname">Nicholas A. Russell</span>
       Founder &amp; Creative Director, The Dapper Gentleman<br />
       <a href="https://thedappergentleman.ca" target="_blank" rel="noopener">thedappergentleman.ca</a>
+      <span class="consult">
+        Want something more personal? <a href="https://consulting.thedappergentleman.ca" target="_blank" rel="noopener">Book a one-on-one consultation</a>
+      </span>
     </div>
   </footer>
 
